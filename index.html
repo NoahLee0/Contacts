@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+        body {
+            background-color: antiquewhite;
+        }
+        h1 {
+            color:rgb(90, 59, 20);
+            font-family: Brush Script MT, cursive;
+        }
+        button {
+            color: rgb(90, 59, 20);
+            font-family: Georgia;
+            font-weight: bold;
+            background-color: burlywood;
+            
+        }
+        th {
+            padding: 15px;
+            border: 1px dotted black;
+            background-color: rgb(83, 67, 49);
+            color:aliceblue;
+            font-weight: bold;
+            font-style: italic;
+            text-decoration: underline;
+        }
+        td {
+            padding: 15px;
+            border: 1px dotted black;
+            color: rgb(129, 108, 82)
+        }
+        table {
+            border: 5px solid black;
+            background-color: rgb(232, 208, 175);
+        }
+        .name {
+            padding-right: 50px;
+            font-weight: bold;
+            font-family: Courier New;
+            color: black;
+        }
+
+    </style>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+     <meta name="author" content="Noah Lee"> 
+    <title>Contacts</title>
+  </head>
+  <body>
+    <h1>Contacts</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>SLOT #</th>
+                    <th>NAME</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0</td>
+                    <td class="name" id="0"></td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td class="name" id ="1"></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="name" id ="2"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="name" id ="3">3</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="name" id ="4">4</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="name" id ="5">5</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <button type="button" onclick="getName(prompt(`Provide a Slot Number: (0 - 5)`));">Select Contact</button>
+
+        <script>
+            var contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+            for (var i = 0; i < contacts.length; i ++) {
+                document.getElementById(i).innerHTML = contacts[i];
+            }
+
+            function getName(index) {
+                index = index ?? `a`;
+
+                if (index >= 0 && index < 6) { 
+                    alert(`You selected: ${contacts[index]}`); 
+                } else {
+                    getName(prompt((`Name not found. Enter a number between 0 and ${contacts.length - 1}`)));
+                    return;
+                }
+
+                var select; 
+                do {
+                    select = prompt(`Get another name? (y/n)`);
+                    select = select ?? "n";
+                    select.toLowerCase();
+                } while (select !== `y` && select !== `n`);
+                if (select === `y`) {
+                    getName(prompt(`Provide a Slot Number: (0 - 5)`));
+                } 
+            }
+        </script>
+ </body>
+</html>
